@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & run (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore from NuGet & build
+        run: dotnet build src/TrailBirder -c Release
+
+      - name: Run BirdNET range model (joins model pieces, loads ONNX Runtime natively)
+        run: dotnet run --project src/TrailBirder -c Release --no-build -- species --where calgary --date 2026-10-10 --top 10
+
+  end-to-end:
+    name: End-to-end with real audio + Ollama
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      TRAILBIRDER_DATA: ${{ github.workspace }}/run-data
+      LLM: gemma3:1b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install Ollama and pull a small open-weight model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &) || true
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags >/dev/null && break; sleep 2; done
+          ollama pull "$LLM"
+
+      - name: Get BirdNET's example soundscape (test audio)
+        run: curl -fsSL -o soundscape.wav https://raw.githubusercontent.com/birdnet-team/BirdNET-Analyzer/v1.5.1/birdnet_analyzer/example/soundscape.wav
+
+      - name: Analyze + write journal locally
+        run: |
+          dotnet run --project src/TrailBirder -c Release -- analyze soundscape.wav \
+            --where fish-creek --date 2026-10-10 --model "$LLM" \
+            --notes "CI test run on BirdNET example soundscape"
+
+      - name: Check results
+        run: |
+          dir=$(ls -d "$TRAILBIRDER_DATA"/sessions/*/ | head -1)
+          cat "$dir/journal.md"
+          grep -q "Black-capped Chickadee" "$dir/journal.md"   # BirdNET found the expected bird
+          grep -q "Journal written locally" "$dir/journal.md"  # Ollama produced the journal
+          ls "$dir/clips"
+          cat "$dir/journal.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sample-session
+          path: run-data/sessions

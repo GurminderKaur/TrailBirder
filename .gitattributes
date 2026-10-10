@@ -1,0 +1,6 @@
+* text=auto
+*.part1 binary
+*.part2 binary
+*.part3 binary
+*.onnx binary
+*.wav binary
