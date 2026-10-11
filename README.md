@@ -31,7 +31,7 @@ The range filter matters. On the test recording, the raw model also suggested *C
 ### 1. Install
 - [.NET 8 SDK](https://dotnet.microsoft.com/download)
 - **ffmpeg** (recommended; needed for phone formats like `.m4a` and for the mic on macOS)
-  - Windows: `winget install ffmpeg` · macOS: `brew install ffmpeg` · Pi/Linux: `sudo apt install ffmpeg alsa-utils`
+  - Windows: `winget install -e --id Gyan.FFmpeg` · macOS: `brew install ffmpeg` · Pi/Linux: `sudo apt install ffmpeg alsa-utils`
 - **Ollama** (optional, for the journal): install from <https://ollama.com>, then `ollama pull gemma3:4b`
 
 ### 2. Get the code (models included)
@@ -53,6 +53,44 @@ dotnet run -c Release -- species --where fish-creek          # what could I hear
 dotnet run -c Release -- listen  --where inglewood            # live, Ctrl+C to stop
 dotnet run -c Release -- analyze ~/Recordings --where kananaskis --notes "-2°C, calm, overcast"
 ```
+### 4. Test it now, with no recording of your own
+BirdNET publishes a 2-minute example soundscape you can use as a test:
+```bash
+curl -L -o soundscape.wav https://raw.githubusercontent.com/birdnet-team/BirdNET-Analyzer/v1.5.1/birdnet_analyzer/example/soundscape.wav
+dotnet run -c Release -- analyze soundscape.wav --where fish-creek --date 2026-10-10
+```
+You should get 5 species: Black-capped Chickadee (0.81), Dark-eyed Junco (0.74), House Finch (0.64), American Goldfinch (0.48) and Blue Jay (0.44). After the list, the journal streams in from Ollama.
+
+For recordings of individual species, [xeno-canto.org](https://xeno-canto.org) has free bird recordings (`.mp3`, which needs ffmpeg). Credit the recordists if you share them.
+
+### Windows, step by step
+Run these in **PowerShell**. After the installs, close and reopen PowerShell so the new commands are found.
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Microsoft.DotNet.SDK.8
+winget install -e --id Gyan.FFmpeg
+winget install -e --id Ollama.Ollama
+# --- close and reopen PowerShell ---
+ollama pull gemma3:4b                       # ~3.3 GB; on 8 GB RAM or less use gemma3:1b and add --model gemma3:1b
+mkdir $HOME\source\repos -Force; cd $HOME\source\repos
+git clone https://github.com/GurminderKaur/TrailBirder.git
+cd TrailBirder\src\TrailBirder
+dotnet run -c Release -- species --where inglewood
+```
+- **Clone location:** avoid a OneDrive-synced folder such as Documents. Build output and model files are large, and OneDrive can lock them mid-build.
+- **Microphone:** for `listen`, open **Settings → Privacy & security → Microphone** and turn on both *Microphone access* and *Let desktop apps access your microphone*.
+- **Your recordings:** keep phone voice memos in their own folder, for example `mkdir $HOME\memos`, then run `dotnet run -c Release -- analyze $HOME\memos --where inglewood`.
+- **Where results go:** `C:\Users\<you>\TrailBirder\sessions\`. Open it with `explorer $HOME\TrailBirder\sessions`.
+- **No IDE needed:** the .NET SDK and PowerShell are enough. VS Code is optional and handy for previewing `journal.md` (Ctrl+Shift+V).
+
+| Problem | Fix |
+|---|---|
+| `'dotnet' is not recognized` | Close and reopen PowerShell. If that doesn't fix it, restart the laptop. |
+| `Journal skipped: Ollama isn't running` | Start **Ollama** from the Start menu, then run the command again. |
+| `…model 'gemma3:4b' isn't installed` | Run `ollama pull gemma3:4b`, or add `--model gemma3:1b`. |
+| No birds detected | Get closer to the birds or out of the wind, or try `--min-conf 0.25`. |
+
+### Single executable
 Or publish a single executable once and carry it around:
 ```bash
 dotnet publish src/TrailBirder -c Release -r win-x64      -o out   # Windows
