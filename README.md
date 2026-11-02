@@ -4,7 +4,7 @@
 
 > ⚠️ **Models are for non-commercial use only.** The BirdNET models in `models/` are licensed CC BY-NC-SA 4.0 (see [models/LICENSE.md](models/LICENSE.md)). The TrailBirder source code is MIT licensed.
 
-**Offline bird-sound ID and field journal for Alberta trails, built in C# / .NET 8.**
+**Offline bird-sound ID and field journal for Alberta trails, built in C# / .NET 10.**
 
 Leave your phone in your pocket, record or listen on the trail, and get a species list plus a short field-journal entry. Everything runs on your own device. No signal, account, or cloud is needed.
 
@@ -29,7 +29,7 @@ The range filter matters. On the test recording, the raw model also suggested *C
 ## Quick start
 
 ### 1. Install
-- [.NET 8 SDK](https://dotnet.microsoft.com/download)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - **ffmpeg** (recommended; needed for phone formats like `.m4a` and for the mic on macOS)
   - Windows: `winget install -e --id Gyan.FFmpeg` · macOS: `brew install ffmpeg` · Pi/Linux: `sudo apt install ffmpeg alsa-utils`
 - **Ollama** (optional, for the journal): install from <https://ollama.com>, then `ollama pull gemma3:4b`
