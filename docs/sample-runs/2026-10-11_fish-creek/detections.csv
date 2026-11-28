@@ -1,0 +1,14 @@
+date,place,lat,lon,source,start_sec,end_sec,common_name,scientific_name,confidence,certainty
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,0.0,3.0,Black-capped Chickadee,Poecile atricapillus,0.814,likely
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,9.0,12.0,House Finch,Haemorhous mexicanus,0.639,probable
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,18.0,21.0,Blue Jay,Cyanocitta cristata,0.435,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,33.0,36.0,Dark-eyed Junco,Junco hyemalis,0.459,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,36.0,39.0,Dark-eyed Junco,Junco hyemalis,0.354,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,42.0,45.0,Dark-eyed Junco,Junco hyemalis,0.738,likely
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,54.0,57.0,House Finch,Haemorhous mexicanus,0.607,probable
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,60.0,63.0,Dark-eyed Junco,Junco hyemalis,0.555,probable
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,72.0,75.0,House Finch,Haemorhous mexicanus,0.564,probable
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,90.0,93.0,American Goldfinch,Spinus tristis,0.419,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,96.0,99.0,American Goldfinch,Spinus tristis,0.476,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,102.0,105.0,House Finch,Haemorhous mexicanus,0.446,possible
+2026-10-11,Fish Creek Provincial Park,50.9200,-114.0400,soundscape.wav,117.0,120.0,American Goldfinch,Spinus tristis,0.392,possible

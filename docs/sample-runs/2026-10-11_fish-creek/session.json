@@ -1,0 +1,50 @@
+{
+  "Date": "2026-10-11T00:00:00",
+  "PlaceName": "Fish Creek Provincial Park",
+  "Lat": 50.92,
+  "Lon": -114.04,
+  "MinutesAnalysed": 2.4113802083333336,
+  "Notes": "1\u00B0C, light wind, snowy",
+  "Species": [
+    {
+      "Common": "Black-capped Chickadee",
+      "Scientific": "Poecile atricapillus",
+      "Clips": 1,
+      "MaxConfidence": 0.81405276,
+      "FirstHeardSec": 0,
+      "Certainty": "likely"
+    },
+    {
+      "Common": "Dark-eyed Junco",
+      "Scientific": "Junco hyemalis",
+      "Clips": 4,
+      "MaxConfidence": 0.7375436,
+      "FirstHeardSec": 33,
+      "Certainty": "likely"
+    },
+    {
+      "Common": "House Finch",
+      "Scientific": "Haemorhous mexicanus",
+      "Clips": 4,
+      "MaxConfidence": 0.6393861,
+      "FirstHeardSec": 9,
+      "Certainty": "probable"
+    },
+    {
+      "Common": "American Goldfinch",
+      "Scientific": "Spinus tristis",
+      "Clips": 3,
+      "MaxConfidence": 0.47649857,
+      "FirstHeardSec": 90,
+      "Certainty": "possible"
+    },
+    {
+      "Common": "Blue Jay",
+      "Scientific": "Cyanocitta cristata",
+      "Clips": 1,
+      "MaxConfidence": 0.43527412,
+      "FirstHeardSec": 18,
+      "Certainty": "possible"
+    }
+  ]
+}
